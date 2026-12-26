@@ -48,6 +48,27 @@
 # Thousand count: {thousand_count}
 # ''')
         
+class Solution(object):
+    def majorityElement(self, nums):
+        a={}
+        max_votes = 0
+        winner = None
+        for i in nums:
+            if i not in a:
+                a[i]=1
+            else:
+                a[i]+=1
+
+
+        for i in a:
+            if a[i] > max_votes:
+                max_votes = a[i]
+                winner = i
+
+        return winner
+
+t=Solution().majorityElement([8,8,7,7,7])
+print(t)
 
 
 
